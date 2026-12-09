@@ -286,7 +286,14 @@ fn parse_pacman_info(s: &str) -> PackageInfo {
         } else if let Some(v) = line.strip_prefix("Depends On      : ") {
             info.dependencies = v
                 .split_whitespace()
-                .map(|d| d.trim_end_matches(['[', ']', '(', ')']).to_string())
+                .map(|d| {
+                    // Strip version constraints (`foo>=1.0`) and
+                    // arch/profile qualifiers so the bare name remains.
+                    let end = d
+                        .find(|c: char| matches!(c, '(' | '[' | ':' | '<' | '>' | '=' | '~' | '^'))
+                        .unwrap_or(d.len());
+                    d[..end].trim_end_matches([')', ']']).to_string()
+                })
                 .filter(|d| !d.is_empty())
                 .collect();
         } else if let Some(v) = line.strip_prefix("Description     : ") {
@@ -316,9 +323,12 @@ fn parse_rpm_info(s: &str) -> PackageInfo {
         } else if let Some(v) = line.strip_prefix("Size        : ") {
             info.installed_size = parse_rpm_size(v.trim());
         } else if let Some(v) = line.strip_prefix("Requires    : ") {
+            // rpm Requires entries are comma-separated and may carry
+            // versioned relations (`foo >= 1.0`) — keep only the name.
             info.dependencies = v
-                .split([',', ' '])
-                .map(|d| d.trim().to_string())
+                .split(',')
+                .filter_map(|d| d.split_whitespace().next())
+                .map(|d| d.to_string())
                 .filter(|d| !d.is_empty())
                 .collect();
         } else if let Some(v) = line.strip_prefix("Description : ") {
@@ -509,6 +519,20 @@ mod tests {
         assert_eq!(i.version, "5.2.15-2");
         assert_eq!(i.installed_size, Some(1258291));
         assert_eq!(i.dependencies, vec!["readline", "ncurses"]);
+    }
+
+    #[test]
+    fn parse_pacman_info_strips_dep_versions() {
+        let s = "Name            : app\nVersion         : 1.0\nDepends On      : foo>=1.0 bar:any baz [stable]\nDescription     : x\n";
+        let i = parse_pacman_info(s);
+        assert_eq!(i.dependencies, vec!["foo", "bar", "baz"]);
+    }
+
+    #[test]
+    fn parse_rpm_info_keeps_only_req_names() {
+        let s = "Name        : app\nVersion     : 1.0\nRequires    : foo >= 1.0, bar, baz < 2.0\nDescription : x\n";
+        let i = parse_rpm_info(s);
+        assert_eq!(i.dependencies, vec!["foo", "bar", "baz"]);
     }
 
     #[test]
