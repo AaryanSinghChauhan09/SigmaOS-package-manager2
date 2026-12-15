@@ -290,7 +290,7 @@ fn parse_pacman_info(s: &str) -> PackageInfo {
                     // Strip version constraints (`foo>=1.0`) and
                     // arch/profile qualifiers so the bare name remains.
                     let end = d
-                        .find(|c: char| matches!(c, '(' | '[' | ':' | '<' | '>' | '=' | '~' | '^'))
+                        .find(['(', '[', ':', '<', '>', '=', '~', '^'])
                         .unwrap_or(d.len());
                     d[..end].trim_end_matches([')', ']']).to_string()
                 })
