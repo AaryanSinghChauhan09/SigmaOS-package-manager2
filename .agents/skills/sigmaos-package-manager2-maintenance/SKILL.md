@@ -1,6 +1,6 @@
 ---
 name: sigmaos-package-manager2-maintenance
-description: Maintain SigmaOS-package-manager2 (system): Package Manager package manager compatibility layer for SigmaOS
+description: "Maintain SigmaOS-package-manager2 (system): Package Manager package manager compatibility layer for SigmaOS"
 ---
 
 # SigmaOS-package-manager2 Maintenance & Parity Skill
