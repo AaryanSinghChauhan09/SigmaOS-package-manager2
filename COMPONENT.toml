@@ -7,7 +7,7 @@ description = "Package Manager package manager compatibility layer for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-package-manager2"]
 depends_on = []
 
 [maturity]
