@@ -4,7 +4,7 @@ Package Manager package manager compatibility layer for SigmaOS
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-package-manager2`
 - **Maturity:** Implemented
 - **Language:** rust
 
