@@ -3,7 +3,7 @@ name = "SigmaOS-package-manager2"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS package-manager2 component"
+description = "Package Manager package manager compatibility layer for SigmaOS"
 
 [lib]
 name = "package_manager2"
