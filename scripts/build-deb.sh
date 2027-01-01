@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Package Manager package manager compatibility layer for SigmaOS
- Package Manager package manager compatibility layer for SigmaOS
+ SigmaOS component: Package Manager package manager compatibility layer for SigmaOS
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
