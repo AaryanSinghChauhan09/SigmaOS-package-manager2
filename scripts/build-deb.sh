@@ -61,7 +61,7 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "${STAGE}/DEBIAN" \
          "${STAGE}/usr/bin" \
          "${STAGE}/usr/share/doc/sigmaos-package-manager2"
-install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/SigmaOS_package_manager2" \
+install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/SigmaOS-package-manager2" \
         "${STAGE}/usr/bin/sigmaos-package-manager2"
 install -m 644 debian/copyright \
         "${STAGE}/usr/share/doc/sigmaos-package-manager2/copyright"
